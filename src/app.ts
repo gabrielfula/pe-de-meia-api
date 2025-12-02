@@ -10,6 +10,11 @@ const app: Express = express();
 
 app.use(cors());
 app.use(express.json());
+
+app.get("/healthcheck", (req, res) => {
+  res.send("API is running");
+});
+
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(authMiddleware as RequestHandler);
 
