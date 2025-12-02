@@ -1,0 +1,55 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  idUser     Int        @id @default(autoincrement())
+  username   String     @unique
+  password   String
+  name       String
+  created_at DateTime   @default(now())
+  updated_at DateTime   @updatedAt
+  deleted_at DateTime?
+
+  expenses   Expense[]
+  incomes    Income[]
+
+  @@map("users")
+}
+
+model Expense {
+  idExpense   Int        @id @default(autoincrement())
+  categoryId  Int
+  userId      Int
+  description String
+  date        DateTime
+  value       Decimal    @db.Decimal(10,2)
+  created_at  DateTime   @default(now())
+  updated_at  DateTime   @updatedAt
+  deleted_at  DateTime?
+
+  user        User       @relation(fields: [userId], references: [idUser])
+
+  @@map("expenses")
+}
+
+model Income {
+  idIncome    Int        @id @default(autoincrement())
+  userId      Int
+  description String
+  date        DateTime
+  value       Decimal    @db.Decimal(10,2)
+  created_at  DateTime   @default(now())
+  updated_at  DateTime   @updatedAt
+  deleted_at  DateTime?
+
+  user        User       @relation(fields: [userId], references: [idUser])
+
+  @@map("incomes")
+}
